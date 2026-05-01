@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Restaurace Thanh Hoa | Autentická vietnamská kuchyně v Praze</title>
+    <meta name="description" content="Objevte autentickou vietnamskou kuchyni v restauraci Thanh Hoa v Praze. Připravujeme čerstvá jídla plná aromatických bylinek a tradičních chutí. Rezervujte svůj stůl online.">
+    <meta name="keywords" content="vietnamská restaurace Praha, Thanh Hoa, autentická vietnamská kuchyně, pho, bun cha, letní závitky">
+    <meta name="author" content="Thanh Hoa Restaurant">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Restaurace Thanh Hoa | Autentická vietnamská kuchyně">
+    <meta property="og:description" content="Objevte autentickou vietnamskou kuchyni v Praze. Tradiční recepty, čerstvé suroviny a jedinečná atmosféra.">
+    <meta property="og:image" content="https://placehold.co/1200x630/f5f0eb/8B4513?text=Thanh+Hoa">
+    <meta property="og:url" content="https://www.thanhhoa-restaurant.cz/">
+    <meta property="og:type" content="website">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍜</text></svg>">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (Free CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS CSS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Maps API -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #1a1a1a;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Preloader Animation (Liquid Glass + Glitch) --- */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.8s;
+            backdrop-filter: blur(0px);
+        }
+
+        .preloader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .liquid-glass {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border-radius: 50%;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: liquidPulse 2s ease-in-out infinite, float 6s ease-in-out infinite;
+        }
+
+        @keyframes liquidPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 45px rgba(255, 215, 0, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(2deg);
+            }
+        }
+
+        .glitch-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #FFD700;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75), -0.05em -0.025em 0 rgba(0, 255, 0, 0.75), 0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            animation: glitch 500ms infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75), -0.05em -0.025em 0 rgba(0, 255, 0, 0.75), 0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            14% {
+                text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75), -0.05em -0.025em 0 rgba(0, 255, 0, 0.75), 0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            15% {
+                text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75), 0.025em 0.025em 0 rgba(0, 255, 0, 0.75), -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            49% {
+                text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75), 0.025em 0.025em 0 rgba(0, 255, 0, 0.75), -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            50% {
+                text-shadow: 0.025em 0.05em 0 rgba(255, 0, 0, 0.75), 0.05em 0 0 rgba(0, 255, 0, 0.75), 0 -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            99% {
+                text-shadow: 0.025em 0.05em 0 rgba(255, 0, 0, 0.75), 0.05em 0 0 rgba(0, 255, 0, 0.75), 0 -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+            100% {
+                text-shadow: -0.025em 0 0 rgba(255, 0, 0, 0.75), -0.025em -0.025em 0 rgba(0, 255, 0, 0.75), -0.025em -0.05em 0 rgba(0, 0, 255, 0.75);
+            }
+        }
+
+        /* Language Switcher Styles */
+        .language-switcher {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 8px 20px;
+            display: flex;
+            gap: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 5px 8px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            color: white;
+            opacity: 0.7;
+        }
+
+        .lang-btn.active {
+            color: #FFD700;
+            opacity: 1;
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .lang-btn:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(15px);
+            z-index: 999;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 5%;
+            background: rgba(0, 0, 0, 0.9);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FFD700;
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 0 5%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            background: #FFD700;
+            color: #0a0a0a;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+            background: #FFC107;
+        }
+
+        /* Common Section Styles */
+        section {
+            padding: 80px 5%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-family: 'Playfair Display', serif;
+            color: #FFD700;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #FFD700;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .feature-card p {
+            color: #ccc;
+        }
+
+        /* Services Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin: 20px 0 10px;
+            color: white;
+        }
+
+        .service-card p {
+            padding: 0 20px 20px;
+            color: #ccc;
+        }
+
+        /* Menu Gallery (Assortment) */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border-radius: 15px;
+            text-align: center;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .menu-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin-top: 10px;
+        }
+
+        /* Map Container */
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0a0a;
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 5%;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .language-switcher {
+                top: 10px;
+                right: 10px;
+                padding: 5px 12px;
+            }
+        }
+
+        /* Scroll Reveal */
+        [data-aos] {
+            opacity: 0;
+            transition-property: transform, opacity;
+        }
+        [data-aos].aos-animate {
+            opacity: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFD700;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+    <div class="liquid-glass">
+        <div class="glitch-text">TH</div>
+    </div>
+</div>
+
+<!-- Language Switcher -->
+<div class="language-switcher">
+    <button class="lang-btn active" data-lang="cs">Čeština</button>
+    <button class="lang-btn" data-lang="en">English</button>
+    <button class="lang-btn" data-lang="de">Deutsch</button>
+    <button class="lang-btn" data-lang="ru">Русский</button>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">Thanh Hoa</a>
+        <ul class="nav-links">
+            <li><a href="#home" data-lang-key="nav_home">Domů</a></li>
+            <li><a href="#features" data-lang-key="nav_features">Přednosti</a></li>
+            <li><a href="#services" data-lang-key="nav_services">Služby</a></li>
+            <li><a href="#menu" data-lang-key="nav_menu">Menu</a></li>
+            <li><a href="#contact" data-lang-key="nav_contact">Kontakt</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="main-content" id="mainContent">
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <h1 data-lang-key="hero_title">Restaurace Thanh Hoa</h1>
+            <p data-lang-key="hero_desc">Autentická vietnamská kuchyně v srdci Prahy. Tradiční recepty, čerstvé suroviny a jedinečná atmosféra.</p>
+            <button class="btn-primary" data-lang-key="hero_btn">Zobrazit menu</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <h2 class="section-title" data-lang-key="features_title">Proč si nás zamilujete</h2>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="zoom-in">
+                <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                <h3 data-lang-key="feature1_title">Čerstvé suroviny</h3>
+                <p data-lang-key="feature1_desc">Používáme pouze nejčerstvější bylinky, zeleninu a maso z místních zdrojů.</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+                <h3 data-lang-key="feature2_title">Tradiční recepty</h3>
+                <p data-lang-key="feature2_desc">Naše jídla jsou připravována podle autentických receptů předávaných z generace na generaci.</p>
+            </div>
+            <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                <h3 data-lang-key="feature3_title">Rychlé dodání</h3>
+                <p data-lang-key="feature3_desc">Dovážíme jídlo až k vašim dveřím, aniž bychom slevili z kvality.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title" data-lang-key="services_title">Naše služby</h2>
+        <div class="services-grid">
+            <div class="service-card" data-aos="flip-left">
+                <div class="service-img" style="background-image: url('https://placehold.co/600x400/2a2a2a/FFD700?text=Dine+In');"></div>
+                <h3 data-lang-key="service1_title">Restaurace</h3>
+                <p data-lang-key="service1_desc">Vychutnejte si jídlo v naší útulné restauraci s přátelskou obsluhou.</p>
+            </div>
+            <div class="service-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="service-img" style="background-image: url('https://placehold.co/600x400/2a2a2a/FFD700?text=Take+Away');"></div>
+                <h3 data-lang-key="service2_title">Take Away</h3>
+                <p data-lang-key="service2_desc">Rychlý odběr jídla s sebou, ideální na cestu nebo do práce.</p>
+            </div>
+            <div class="service-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="service-img" style="background-image: url('https://placehold.co/600x400/2a2a2a/FFD700?text=Catering');"></div>
+                <h3 data-lang-key="service3_title">Catering</h3>
+                <p data-lang-key="service3_desc">Zajistíme občerstvení pro vaše firemní akce, oslavy a svatby.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section (Assortment) -->
+    <section id="menu">
+        <h2 class="section-title" data-lang-key="menu_title">Ochutnejte naše speciality</h2>
+        <div class="menu-grid">
+            <div class="menu-item" data-aos="fade-up">
+                <i class="fas fa-utensil-spoon" style="font-size: 2rem; color: #FFD700;"></i>
+                <h3>Pho Bo</h3>
+                <p data-lang-key="menu_item1_desc">Tradiční hovězí polévka s rýžovými nudlemi, bylinkami a cibulkou.</p>
+                <div class="menu-price">189 Kč</div>
+            </div>
+            <div class="menu-item" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-drumstick-bite" style="font-size: 2rem; color: #FFD700;"></i>
+                <h3>Bun Cha</h3>
+                <p data-lang-key="menu_item2_desc">Grilované vepřové karbanátky s rýžovými nudlemi a čerstvou zeleninou.</p>
+                <div class="menu-price">215 Kč</div>
+            </div>
+            <div class="menu-item" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-fish" style="font-size: 2rem; color: #FFD700;"></i>
+                <h3>Summer Rolls</h3>
+                <p data-lang-key="menu_item3_desc">Čerstvé letní závitky s krevetami, mátou a arašídovou omáčkou.</p>
+                <div class="menu-price">99 Kč</div>
+            </div>
+            <div class="menu-item" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-mug-hot" style="font-size: 2rem; color: #FFD700;"></i>
+                <h3>Vietnamese Coffee</h3>
+                <p data-lang-key="menu_item4_desc">Silná a aromatická káva s kondenzovaným mlékem, podávaná tradičním způsobem.</p>
+                <div class="menu-price">65 Kč</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Map Section (Contact) -->
+    <section id="contact">
+        <h2 class="section-title" data-lang-key="contact_title">Najděte nás</h2>
+        <div class="map-container" data-aos="zoom-in">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2560.0009387981437!2d14.399941476607083!3d50.09818397151968!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470b95213b442363%3A0x640d57f9d9666747!2sRestaurace%20Thanh%20Hoa!5e0!3m2!1sen!2scz!4v1746100000000!5m2!1sen!2scz" 
+                width="100%" 
+                height="400" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;" data-aos="fade-up">
+            <p><i class="fas fa-map-marker-alt" style="color: #FFD700;"></i> <span data-lang-key="address">Adresa: Milady Horákové 123, Praha 7, 170 00</span></p>
+            <p><i class="fas fa-phone-alt" style="color: #FFD700;"></i> +420 123 456 789</p>
+            <p><i class="fas fa-envelope" style="color: #FFD700;"></i> info@thanhhoa-restaurant.cz</p>
+            <p><i class="fas fa-clock" style="color: #FFD700;"></i> <span data-lang-key="hours">Po–Ne: 11:00 – 21:00</span></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2026 Restaurace Thanh Hoa. <span data-lang-key="footer_rights">Všechna práva vyhrazena.</span></p>
+    </div>
+</main>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    // Preloader and initial animations
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('preloader').classList.add('hide');
+            document.getElementById('mainContent').classList.add('visible');
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 100
+            });
+        }, 1500);
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Multi-language support (expanded content)
+    const translations = {
+        cs: {
+            nav_home: "Domů", nav_features: "Přednosti", nav_services: "Služby", nav_menu: "Menu", nav_contact: "Kontakt",
+            hero_title: "Restaurace Thanh Hoa", hero_desc: "Autentická vietnamská kuchyně v srdci Prahy. Tradiční recepty, čerstvé suroviny a jedinečná atmosféra.", hero_btn: "Zobrazit menu",
+            features_title: "Proč si nás zamilujete", feature1_title: "Čerstvé suroviny", feature1_desc: "Používáme pouze nejčerstvější bylinky, zeleninu a maso z místních zdrojů.", feature2_title: "Tradiční recepty", feature2_desc: "Naše jídla jsou připravována podle autentických receptů předávaných z generace na generaci.", feature3_title: "Rychlé dodání", feature3_desc: "Dovážíme jídlo až k vašim dveřím, aniž bychom slevili z kvality.",
+            services_title: "Naše služby", service1_title: "Restaurace", service1_desc: "Vychutnejte si jídlo v naší útulné restauraci s přátelskou obsluhou.", service2_title: "Take Away", service2_desc: "Rychlý odběr jídla s sebou, ideální na cestu nebo do práce.", service3_title: "Catering", service3_desc: "Zajistíme občerstvení pro vaše firemní akce, oslavy a svatby.",
+            menu_title: "Ochutnejte naše speciality", menu_item1_desc: "Tradiční hovězí polévka s rýžovými nudlemi, bylinkami a cibulkou.", menu_item2_desc: "Grilované vepřové karbanátky s rýžovými nudlemi a čerstvou zeleninou.", menu_item3_desc: "Čerstvé letní závitky s krevetami, mátou a arašídovou omáčkou.", menu_item4_desc: "Silná a aromatická káva s kondenzovaným mlékem, podávaná tradičním způsobem.",
+            contact_title: "Najděte nás", address: "Adresa: Milady Horákové 123, Praha 7, 170 00", hours: "Po–Ne: 11:00 – 21:00", footer_rights: "Všechna práva vyhrazena."
+        },
+        en: {
+            nav_home: "Home", nav_features: "Features", nav_services: "Services", nav_menu: "Menu", nav_contact: "Contact",
+            hero_title: "Thanh Hoa Restaurant", hero_desc: "Authentic Vietnamese cuisine in the heart of Prague. Traditional recipes, fresh ingredients, and a unique atmosphere.", hero_btn: "View Menu",
+            features_title: "Why You'll Love Us", feature1_title: "Fresh Ingredients", feature1_desc: "We use only the freshest herbs, vegetables, and meat from local sources.", feature2_title: "Traditional Recipes", feature2_desc: "Our dishes are prepared according to authentic recipes passed down through generations.", feature3_title: "Fast Delivery", feature3_desc: "We deliver food to your door without compromising on quality.",
+            services_title: "Our Services", service1_title: "Dine In", service1_desc: "Enjoy your meal in our cozy restaurant with friendly service.", service2_title: "Take Away", service2_desc: "Quick takeaway food, ideal for travel or work.", service3_title: "Catering", service3_desc: "We provide refreshments for your corporate events, celebrations, and weddings.",
+            menu_title: "Try Our Specialties", menu_item1_desc: "Traditional beef soup with rice noodles, herbs, and spring onions.", menu_item2_desc: "Grilled pork meatballs with rice noodles and fresh vegetables.", menu_item3_desc: "Fresh summer rolls with shrimp, mint, and peanut sauce.", menu_item4_desc: "Strong and aromatic coffee with condensed milk, served traditionally.",
+            contact_title: "Find Us", address: "Address: Milady Horákové 123, Prague 7, 170 00", hours: "Mon–Sun: 11:00 AM – 9:00 PM", footer_rights: "All rights reserved."
+        },
+        de: {
+            nav_home: "Startseite", nav_features: "Vorteile", nav_services: "Dienstleistungen", nav_menu: "Speisekarte", nav_contact: "Kontakt",
+            hero_title: "Restaurant Thanh Hoa", hero_desc: "Authentische vietnamesische Küche im Herzen Prags. Traditionelle Rezepte, frische Zutaten und eine einzigartige Atmosphäre.", hero_btn: "Menü anzeigen",
+            features_title: "Warum Sie uns lieben werden", feature1_title: "Frische Zutaten", feature1_desc: "Wir verwenden nur die frischesten Kräuter, Gemüse und Fleisch aus lokalen Quellen.", feature2_title: "Traditionelle Rezepte", feature2_desc: "Unsere Gerichte werden nach authentischen, über Generationen weitergegebenen Rezepten zubereitet.", feature3_title: "Schnelle Lieferung", feature3_desc: "Wir liefern Ihr Essen direkt zu Ihnen nach Hause, ohne Kompromisse bei der Qualität.",
+            services_title: "Unsere Dienstleistungen", service1_title: "Restaurant", service1_desc: "Genießen Sie Ihr Essen in unserem gemütlichen Restaurant mit freundlichem Service.", service2_title: "Zum Mitnehmen", service2_desc: "Schnelle Abholung, ideal für unterwegs oder die Arbeit.", service3_title: "Catering", service3_desc: "Wir sorgen für das leibliche Wohl bei Ihren Firmenfeiern, Feiern und Hochzeiten.",
+            menu_title: "Probieren Sie unsere Spezialitäten", menu_item1_desc: "Traditionelle Rindfleischsuppe mit Reisnudeln, Kräutern und Frühlingszwiebeln.", menu_item2_desc: "Gegrillte Schweinefleischfrikadellen mit Reisnudeln und frischem Gemüse.", menu_item3_desc: "Frische Sommerrollen mit Garnelen, Minze und Erdnusssauce.", menu_item4_desc: "Starker und aromatischer Kaffee mit Kondensmilch, traditionell serviert.",
+            contact_title: "Finden Sie uns", address: "Adresse: Milady Horákové 123, Prag 7, 170 00", hours: "Mo–So: 11:00 – 21:00 Uhr", footer_rights: "Alle Rechte vorbehalten."
+        },
+        ru: {
+            nav_home: "Главная", nav_features: "Преимущества", nav_services: "Услуги", nav_menu: "Меню", nav_contact: "Контакты",
+            hero_title: "Ресторан Thanh Hoa", hero_desc: "Аутентичная вьетнамская кухня в самом сердце Праги. Традиционные рецепты, свежие продукты и уникальная атмосфера.", hero_btn: "Посмотреть меню",
+            features_title: "Почему вы нас полюбите", feature1_title: "Свежие продукты", feature1_desc: "Мы используем только свежие травы, овощи и мясо из местных источников.", feature2_title: "Традиционные рецепты", feature2_desc: "Наши блюда готовятся по аутентичным рецептам, передаваемым из поколения в поколение.", feature3_title: "Быстрая доставка", feature3_desc: "Мы доставляем еду к вашей двери, не снижая качества.",
+            services_title: "Наши услуги", service1_title: "Ресторан", service1_desc: "Наслаждайтесь едой в нашем уютном ресторане с дружелюбным обслуживанием.", service2_title: "На вынос", service2_desc: "Быстрый забор еды с собой, идеально подходит для поездок или работы.", service3_title: "Кейтеринг", service3_desc: "Мы обеспечим угощение для ваших корпоративных мероприятий, праздников и свадеб.",
+            menu_title: "Попробуйте наши специальности", menu_item1_desc: "Традиционный суп из говядины с рисовой лапшой, травами и зеленым луком.", menu_item2_desc: "Бун ча — жареные свиные котлетки с рисовой лапшой и свежими овощами.", menu_item3_desc: "Свежие летние роллы с креветками, мятой и арахисовым соусом.", menu_item4_desc: "Крепкий и ароматный кофе со сгущенным молоком, подаваемый традиционно.",
+            contact_title: "Найдите нас", address: "Адрес: Милади Гораковой 123, Прага 7, 170 00", hours: "Пн–Вс: 11:00 – 21:00", footer_rights: "Все права защищены."
+        }
+    };
+
+    let currentLang = 'cs';
+    function applyLanguage(lang) {
+        document.querySelectorAll('[data-lang-key]').forEach(el => {
+            const key = el.getAttribute('data-lang-key');
+            if (translations[lang] && translations[lang][key]) {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = translations[lang][key];
+                } else {
+                    el.innerText = translations[lang][key];
+                }
+            }
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('data-lang') === lang) btn.classList.add('active');
+        });
+        currentLang = lang;
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const lang = btn.getAttribute('data-lang');
+            applyLanguage(lang);
+        });
+    });
+    applyLanguage('cs');
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Button click handler for hero button
+    document.querySelector('.hero .btn-primary').addEventListener('click', () => {
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>
